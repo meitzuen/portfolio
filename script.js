@@ -52,14 +52,18 @@
   const isEn = () => root.dataset.lang === "en";
   const showsResume = () => root.classList.contains("show-resume");
 
-  function setLang(lang) {
-    root.dataset.lang = lang;
-    root.lang = lang === "en" ? "en" : "zh-Hant";
+  function rememberLang() {
     try {
-      localStorage.setItem("preferredLang", lang);
+      localStorage.setItem("preferredLang", isEn() ? "en" : "zh");
     } catch (e) {
       /* storage blocked: the choice lasts for this visit only */
     }
+  }
+
+  function setLang(lang) {
+    root.dataset.lang = lang;
+    root.lang = lang === "en" ? "en" : "zh-Hant";
+    rememberLang();
     refreshLabels();
     if (!showsResume()) layout();
   }
@@ -315,8 +319,10 @@
     where.textContent = placeName(pages);
     backToBook.href = `#${ids[pages[0]]}`;
     clearTimeout(hashTimer);
+    const asked = location.hash;
     hashTimer = setTimeout(() => {
-      if (showsResume()) return;
+      // A link followed in the meantime must not be overwritten.
+      if (showsResume() || location.hash !== asked) return;
       const hash = s ? `#${ids[pages[0]]}` : location.pathname;
       history.replaceState(null, "", hash + (s ? "" : location.search));
     }, 250);
@@ -444,6 +450,10 @@
   document
     .getElementById("lang-toggle")
     .addEventListener("click", () => setLang(isEn() ? "zh" : "en"));
+  // The old site reads the same setting, so it opens in the same language.
+  document
+    .getElementById("classic-link")
+    .addEventListener("click", rememberLang);
   document.getElementById("print").addEventListener("click", () => print());
   line.addEventListener("input", updateMail);
 

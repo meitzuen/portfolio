@@ -87,7 +87,19 @@ ul {
   padding: 0.35rem 0.8rem;
   border-radius: 4px;
   font-size: 0.95rem;
+  white-space: nowrap;
   text-decoration: none;
+}
+
+@media (max-width: 30rem) {
+  .topbar {
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .topbar .tool {
+    padding-inline: 0.6rem;
+  }
 }
 
 .tool:hover,
