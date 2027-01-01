@@ -1,457 +1,911 @@
-@import url("https://fonts.googleapis.com/css2?family=Huninn&family=Montserrat+Alternates:wght@300;400;500;600;700&display=swap");
-
 :root {
-  --primary: #01a9ac;
-  --primary-dark: #018d8f;
-  --secondary: #01dbdf;
-  --text-dark: #1f2937;
-  --text-muted: #6b7280;
-  --bg-light: #f9fafb;
-  --white: #ffffff;
-  --shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  --radius: 12px;
-  --transition: all 0.3s ease;
+  --text: #2b2723;
+  --soft: #675f55;
+  --ink: #1d2944;
+  --foil: #c2a76c;
+  --on-desk: #f6eee0;
+  --wood: #4b3426;
+  --serif: "Literata", "Noto Serif TC", "PMingLiU", serif;
+  --hand: "Iansui", "Kaiti TC", "DFKai-SB", cursive;
+}
+
+html[data-lang="en"] {
+  --hand: "Nothing You Could Do", "Iansui", cursive;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--wood);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
 }
 
-body {
-  font-family: "Montserrat Alternates", "Huninn", sans-serif;
-  background-color: var(--bg-light);
-  color: var(--text-dark);
-  line-height: 1.6;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: "Montserrat Alternates", "Huninn", sans-serif;
-  font-weight: 700;
-  color: var(--text-dark);
+html[data-lang="zh"] body [lang="en"],
+html[data-lang="en"] body [lang="zh-Hant"] {
+  display: none;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
-  transition: var(--transition);
 }
 
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+ol,
 ul {
   list-style: none;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+.hand {
+  font-family: var(--hand);
+  color: var(--ink);
 }
 
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-section {
-  padding: 80px 0;
-}
+/* ---------- Top bar ---------- */
 
-.section-title {
-  text-align: center;
-  margin-bottom: 50px;
-  font-size: 2.5rem;
-  position: relative;
-}
-
-.section-title::after {
-  content: "";
-  display: block;
-  width: 50px;
-  height: 4px;
-  background: var(--primary);
-  margin: 10px auto 0;
-  border-radius: 2px;
-}
-
-/* Navbar */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  z-index: 1000;
-  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
-  height: 70px;
+.topbar {
   display: flex;
-  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
 }
 
-.nav-content {
+.topbar,
+.pager {
+  color: var(--on-desk);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+}
+
+.tool {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+@media (max-width: 30rem) {
+  .topbar {
+    gap: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .topbar .tool {
+    padding-inline: 0.6rem;
+  }
+}
+
+.tool:hover,
+.pager button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.topbar :focus-visible,
+.pager :focus-visible {
+  outline-color: var(--on-desk);
+}
+
+html:not(.show-resume) .resume-only,
+.show-resume .book-only {
+  display: none;
+}
+
+.show-resume body {
+  min-height: 100vh;
+  background: url("images/scene/desk.webp") center / cover fixed;
+}
+
+/* ---------- Page content (shared by the book and the no-JS fallback) ---------- */
+
+.leaf {
+  background: #ece7dd url("images/scene/page-r.webp") center / 100% 100%;
+}
+
+.in {
+  display: flex;
+  flex-direction: column;
+  padding: 2.6em 2.5em 2.4em;
+}
+
+.in h2 {
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 2.6em;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.in h3 {
+  font-size: 1.15em;
+  line-height: 1.4;
+}
+
+.prose,
+.in p {
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.prose u {
+  text-decoration: underline;
+  text-decoration-color: #9b3a33;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.28em;
+}
+
+.chapter .in,
+.chapter + .leaf .in {
+  padding-top: 4.2em;
+}
+
+.chapter + .leaf .in {
+  padding-bottom: 1.4em;
+}
+
+.when {
+  color: var(--soft);
+  font-size: 0.9em;
+}
+
+.chapter h2 {
+  margin: 0.2em 0 0.8em;
+}
+
+.caption {
+  margin: 1.1em 0 auto;
+  align-self: center;
+  text-align: center;
+}
+
+.visit {
+  align-self: flex-start;
+  display: inline-block;
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  padding: 0.2em 0;
+}
+
+.visit:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Cover: lettering blocked into the cloth */
+.leaf.cover {
+  color: var(--foil);
+  background: #2a343d url("images/scene/cover.webp") center / 100% 100%;
+  text-shadow:
+    0 -1px 1px rgb(0 0 0 / 0.75),
+    0 1px 0 rgb(255 255 255 / 0.13);
+}
+
+.cover .in {
+  align-items: center;
+  justify-content: safe center;
+  text-align: center;
+  padding-left: 4em;
+}
+
+.cover h1 {
+  font-weight: 600;
+  font-size: 2em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  margin: 1.2em 0 1.4em;
+  text-wrap: balance;
+}
+
+.cover h1 [lang="zh-Hant"] {
+  white-space: nowrap;
+}
+
+.stamp {
+  width: 5.6em;
+  aspect-ratio: 1;
+  background: var(--foil);
+  -webkit-mask: url("images/logo.png") center / contain no-repeat;
+  mask: url("images/logo.png") center / contain no-repeat;
+}
+
+.author {
+  font-size: 1.2em;
+  letter-spacing: 0.1em;
+}
+
+.open-book {
+  margin-top: 4.5em;
+  padding: 0.5em 0;
+  text-shadow: inherit;
+}
+
+.open-book:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.cover :focus-visible {
+  outline-color: var(--foil);
+}
+
+/* Epigraph */
+.epigraph .in {
+  justify-content: safe center;
+  font-size: 1.5em;
+  line-height: 2;
+}
+
+/* Contents */
+.toc {
+  margin-top: 1.6em;
+}
+
+.toc a {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 100%;
+  gap: 1em;
+  padding: 0.5em 0;
+  text-decoration: none;
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 30px;
+.toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  display: flex;
-  align-items: center;
+.toc time {
+  color: var(--soft);
 }
 
-.logo img {
-  height: 40px;
-  margin-right: 10px;
+/* Projects, skills */
+.project .in {
+  justify-content: safe center;
 }
 
-.nav-links {
-  display: flex;
-  gap: 30px;
+.art {
+  width: 15.5em;
+  height: auto;
+  margin: 0 auto 0.6em;
+  display: block;
 }
 
-.nav-links a {
-  font-weight: 500;
-  color: var(--text-dark);
+.project h3 {
+  font-size: 1.5em;
+  margin-bottom: 0.4em;
 }
 
-.nav-links a:hover {
-  color: var(--primary);
+.project .visit {
+  margin-top: 0.9em;
 }
 
-/* Hero Section */
-.hero {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
-  padding-top: 70px;
+.appendix .in {
+  padding-top: 2.2em;
+  padding-bottom: 1.2em;
 }
 
-.hero-content img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  margin: 0 auto 20px;
-  border: 5px solid var(--white);
-  box-shadow: var(--shadow-lg);
+.continued .skills {
+  margin-top: 4em;
 }
 
-.hero-content h1 {
-  font-size: 3.5rem;
-  margin-bottom: 10px;
+.photo {
+  width: 18.4em;
+  height: auto;
+  margin: 0 -0.8em 0.4em;
 }
 
-.hero-content p {
-  font-size: 1.2rem;
-  color: var(--text-muted);
-  margin-bottom: 30px;
+/* The first one shares its page with the heading. */
+.own:has(h2) .in {
+  justify-content: flex-start;
+  padding-top: 2.2em;
 }
 
-.btn {
-  display: inline-block;
-  padding: 12px 30px;
-  background-color: var(--primary);
-  color: var(--white);
-  border-radius: 30px;
+.own h2 {
+  margin-bottom: 0.3em;
+}
+
+.skills {
+  margin-top: 4em;
+}
+
+.skills {
+  margin-top: 1.1em;
+}
+
+.skills dt {
   font-weight: 600;
-  transition: var(--transition);
-  border: none;
-  cursor: pointer;
 }
 
-.btn:hover {
-  background-color: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+.skills dd + dt {
+  margin-top: 1.3em;
 }
 
-/* About Section */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
+/* ---------- Things kept between the pages ---------- */
+
+.obj {
+  position: relative;
+  align-self: center;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.obj img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: translate 0.25s;
+}
+
+.obj:hover img {
+  translate: 0 -0.25em;
+}
+
+.prose:has(~ .obj) {
+  margin-bottom: 1.8em;
+}
+
+.center {
   align-items: center;
 }
 
-.about-text h3 {
-  margin-bottom: 20px;
-  font-size: 1.8rem;
+.inkblot {
+  width: 13.5em;
 }
 
-.about-text p {
-  margin-bottom: 15px;
-  color: var(--text-muted);
+.sticky {
+  width: 12.4em;
 }
 
-.info-list {
-  margin-top: 25px;
+.parcel {
+  width: 16em;
 }
 
-.info-item {
-  display: flex;
-  margin-bottom: 15px;
+.sketch {
+  width: 16.4em;
 }
 
-.info-item strong {
-  width: 100px;
-  color: var(--text-dark);
+.cartridge {
+  width: 8.2em;
 }
 
-/* Skills Section */
-.skills-grid {
+/* Text printed or written on the object itself. */
+.on-obj {
+  position: absolute;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.sticky .on-obj {
+  inset: 32% 0 auto;
+  text-align: center;
+  font-size: 1.35em;
+  rotate: -3deg;
+}
+
+.parcel .on-obj {
+  left: 33.5%;
+  top: 36%;
+  font-size: 0.82em;
+  rotate: 2.3deg;
+}
+
+/* Last spread */
+.blank .in {
+  padding-top: 5em;
+}
+
+.paper-lines {
+  position: relative;
+  flex: 1;
+  min-height: 9em;
+  margin: 1em 0;
+}
+
+.paper-lines textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 9em;
+  border: 0;
+  resize: none;
+  font-size: 1.25em;
+  line-height: 2;
+  background: repeating-linear-gradient(
+    transparent 0 calc(2em - 1px),
+    #cfc6b6 calc(2em - 1px) 2em
+  );
+  background-attachment: local;
+}
+
+.caret {
+  position: absolute;
+  top: 0.55em;
+  left: 0.05em;
+  width: 2px;
+  height: 1.5em;
+  background: var(--ink);
+  animation: blink 1.1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.paper-lines textarea:focus + .caret,
+.paper-lines.filled .caret {
+  display: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.contact {
+  margin-top: 2em;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+  gap: 0.4em 1.5em;
 }
 
-.skill-card {
-  position: relative;
-  flex: 1 1 220px;
-  max-width: 260px;
-  overflow: hidden;
-  background: var(--white);
-  padding: 40px 24px;
-  border-radius: var(--radius);
-  text-align: center;
-  box-shadow: var(--shadow);
-  border: 1px solid transparent;
-  transition: var(--transition);
+.contact li:first-child {
+  flex-basis: 100%;
 }
 
-.skill-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  transform: scaleX(0);
-  transition: var(--transition);
+.contact a {
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+  display: inline-block;
+  padding: 0.2em 0;
 }
 
-.skill-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(1, 169, 172, 0.2);
+.closing .in {
+  justify-content: safe flex-end;
 }
 
-.skill-card:hover::before {
-  transform: scaleX(1);
+/* ---------- The book itself: only on screen, only with JavaScript ---------- */
+
+.pager,
+.lights {
+  display: none;
 }
 
-.skill-card i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 70px;
-  height: 70px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  font-size: 1.8rem;
-  color: var(--primary);
-  background: rgba(1, 169, 172, 0.1);
-  transition: var(--transition);
+html:not(.js) .leaf {
+  max-width: 38rem;
+  margin: 1rem auto;
 }
 
-.skill-card:hover i {
-  color: var(--white);
-  background: var(--primary);
-  transform: scale(1.08);
+@media screen {
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto auto;
+    z-index: 3;
+  }
+
+  /* The resume scrolls underneath, so the bar needs the desk behind it. */
+  .show-resume .topbar {
+    left: 0;
+    background: var(--wood) url("images/scene/desk.webp") top / cover;
+    box-shadow: 0 2px 10px rgb(12 7 3 / 0.45);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  /*
+   * Scrollytelling: .track is as tall as the story (height set by script.js)
+   * and .stage stays pinned to the window while the track scrolls past.
+   */
+  .js .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 3rem 0.75rem 0.75rem;
+    background: var(--wood) url("images/scene/desk.webp") center / cover;
+  }
+
+  /*
+   * script.js sets --pw and --ph (the size of one page), --open (0 closed to
+   * 1 open) and --read (how much of the book is behind us).
+   */
+  .js .book {
+    position: relative;
+    width: calc(var(--pw) * 2);
+    height: var(--ph);
+    perspective: 2400px;
+    translate: calc(-25% * (1 - var(--open))) 0;
+  }
+
+  .js .single.book {
+    width: var(--pw);
+    translate: none;
+  }
+
+  .js .leaf {
+    container-type: size;
+    position: absolute;
+    top: 0;
+    width: var(--pw);
+    height: 100%;
+    visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  /* Even pages sit on the right of the spine, odd pages on the left. */
+  .js .leaf:nth-child(odd) {
+    right: 0;
+    transform-origin: left center;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .js .leaf:nth-child(even) {
+    left: 0;
+    transform-origin: right center;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .js .book:not(.single) .leaf:nth-child(even) {
+    background-image: url("images/scene/page-l.webp");
+  }
+
+  .js .single .leaf {
+    left: 0;
+    right: auto;
+    transform-origin: left center;
+    border-radius: 2px;
+  }
+
+  /* The valley where two pages meet. */
+  .js .leaf:not(.cover)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgb(40 28 18 / 0.34),
+      rgb(40 28 18 / 0.1) 2.5%,
+      transparent 8%
+    );
+  }
+
+  .js .book:not(.single) .leaf:nth-child(even)::after {
+    transform: scaleX(-1);
+  }
+
+  .js .leaf.on {
+    visibility: visible;
+  }
+
+  .js .leaf.turning {
+    z-index: 2;
+  }
+
+  .js .in {
+    position: relative;
+    height: 100%;
+    font-size: 4.15cqw;
+    overflow: hidden;
+  }
+
+  html.js[data-lang="en"] .in {
+    font-size: 3.9cqw;
+  }
+
+  .js .epigraph .in,
+  html.js[data-lang="en"] .epigraph .in {
+    font-size: 5.4cqw;
+  }
+
+  html.js[data-lang] .single .in {
+    font-size: clamp(15px, 4.1cqw, 21px);
+  }
+
+  html.js[data-lang] .single .epigraph .in {
+    font-size: 5.6cqw;
+  }
+
+  /* The cloth boards, just wider than the pages once the book is open. */
+  .js .book::before {
+    --lip: calc(0.5rem * var(--open));
+    content: "";
+    position: absolute;
+    inset: calc(var(--lip) * -1);
+    left: calc(50% * (1 - var(--open)) - var(--lip));
+    background: #2a343d url("images/scene/boards.webp") center / 100% 100%;
+    border-radius: 3px;
+    box-shadow:
+      0.15rem 0.2rem 0.35rem rgb(12 7 3 / 0.55),
+      0.9rem 1.2rem 1.6rem rgb(12 7 3 / 0.5),
+      1.8rem 2.6rem 3.6rem rgb(12 7 3 / 0.35);
+  }
+
+  .js .single.book::before {
+    left: calc(var(--lip) * -1);
+  }
+
+  /* The pages already read pile up on the left, the unread ones on the right. */
+  .js .book:not(.single, .closed)::after {
+    content: "";
+    position: absolute;
+    inset: 2px -0.36rem;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, #ded6c7 0 1px, #a2988a 1px 2px) left /
+        calc(0.36rem * var(--read)) 100% no-repeat,
+      repeating-linear-gradient(90deg, #ded6c7 0 1px, #a2988a 1px 2px) right /
+        calc(0.36rem * (1 - var(--read))) 100% no-repeat;
+  }
+
+  .js .lights {
+    display: block;
+  }
+
+  .lights i {
+    position: absolute;
+    inset: -6%;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    background: center / cover;
+    pointer-events: none;
+    translate: var(--drift, 0) 0;
+  }
+
+  .lights [data-light="morning"] {
+    background-image: url("images/scene/light-morning.webp");
+  }
+
+  .lights [data-light="noon"] {
+    background-image: url("images/scene/light-noon.webp");
+  }
+
+  .lights [data-light="dusk"] {
+    background-image: url("images/scene/light-dusk.webp");
+  }
+
+  .lights [data-light="lamp"] {
+    background-image: url("images/scene/light-lamp.webp");
+  }
+
+  .js .pager {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(7rem, auto) 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    width: min(100%, 34rem);
+    padding-top: 0.5rem;
+  }
+
+  .pager button {
+    padding: 0.45rem 1.1rem;
+    text-shadow: inherit;
+  }
+
+  .pager button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  #prev {
+    justify-self: end;
+  }
+
+  #next {
+    justify-self: start;
+  }
+
+  #where {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Ink not yet on the page, and the last few strokes still going down. */
+  ::highlight(unwritten) {
+    color: transparent;
+  }
+
+  ::highlight(fresh) {
+    color: rgb(29 41 68 / 0.45);
+  }
+
+  /* A red pencil line, drawn from left to right as --u goes from 0 to 1. */
+  .js .prose u {
+    text-decoration: none;
+    padding-bottom: 0.18em;
+    background: url("images/scene/pencil.webp") 0 100% /
+      calc(var(--u, 1) * 100%) 0.34em no-repeat;
+  }
 }
 
-.skill-card h4 {
-  margin-bottom: 10px;
-  font-size: 1.1rem;
-  letter-spacing: 0.3px;
+/* ---------- Opened note ---------- */
+
+dialog {
+  margin: auto;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 2rem;
+  border: 0;
+  border-radius: 1px;
+  background: #f1ede4 url("images/scene/page-r.webp") right center / 130% 100%;
+  color: var(--text);
+  overscroll-behavior: contain;
+  box-shadow: 0 1rem 3rem rgb(12 7 3 / 0.6);
 }
 
-.skill-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  line-height: 1.6;
+dialog::backdrop {
+  background: rgb(20 12 6 / 0.6);
 }
 
-/* Projects Section */
-.projects-grid {
+dialog form {
+  margin-top: 1.4rem;
+}
+
+dialog .tool {
+  padding-left: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Plain resume ---------- */
+
+.resume {
+  max-width: 50rem;
+  margin: 3.2rem auto 2rem;
+  scroll-margin-top: 4rem; /* clear of the top bar when opened by link */
+  padding: 3rem clamp(1.25rem, 6vw, 4rem);
+  background: #fbf9f4;
+  box-shadow: 0 1rem 2.5rem rgb(12 7 3 / 0.5);
+}
+
+.js:not(.show-resume) .resume,
+.js.show-resume .track {
+  display: none;
+}
+
+.resume h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.r-role {
+  text-wrap: pretty;
+}
+
+.r-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  color: var(--soft);
+}
+
+.resume h2 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.job + .job {
+  margin-top: 1.2rem;
+}
+
+.r-when {
+  color: var(--soft);
+}
+
+.job ul,
+#note-body ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin-top: 0.35rem;
+}
+
+.r-skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1.2rem;
 }
 
-.project-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--white);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-}
-
-.project-info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 25px;
-}
-
-.project-info h4 {
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-}
-
-.project-info p {
-  flex: 1;
-  margin-bottom: 20px;
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
-.project-link {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: auto;
-  color: var(--primary);
+.r-skills dt {
   font-weight: 600;
 }
 
-.project-link:hover {
-  color: var(--primary-dark);
-}
-
-/* Contact & Social */
-.contact-container {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.social-links {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.social-links a {
-  width: 50px;
-  height: 50px;
-  background-color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--primary);
-  font-size: 1.5rem;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-}
-
-.social-links a:hover {
-  background-color: var(--primary);
-  color: var(--white);
-  transform: rotate(360deg);
-}
-
-footer {
-  padding: 40px 0;
-  text-align: center;
-  background-color: var(--text-dark);
-  color: var(--white);
-}
-
-/* Language Switcher */
-.lang-selector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--primary);
-  padding: 5px 15px;
-  border-radius: 20px;
-  color: var(--white);
-  transition: var(--transition);
-}
-
-.lang-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.lang-select {
-  background: transparent;
-  color: var(--white);
-  border: none;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  outline: none;
-}
-
-.lang-select option {
-  background: var(--white);
-  color: var(--text-dark);
-}
-
-.lang-selector:hover {
-  background: var(--primary-dark);
-  transform: scale(1.05);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 2.5rem;
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 15mm;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
+  html {
+    background: #fff;
+    font-size: 9pt;
+    line-height: 1.42;
   }
 
-  .nav-links {
-    display: none;
+  .topbar,
+  .track,
+  dialog {
+    display: none !important;
   }
 
-  .nav-right {
-    gap: 0;
+  .resume,
+  .js:not(.show-resume) .resume {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  .lang-label {
-    display: none;
+  .resume h1 {
+    font-size: 17pt;
   }
 
-  .section-title {
-    font-size: 2rem;
+  .resume h2 {
+    margin: 0.7rem 0 0.2rem;
+    font-size: 11pt;
+  }
+
+  .job + .job {
+    margin-top: 0.45rem;
+  }
+
+  .job ul {
+    margin-top: 0.1rem;
+  }
+
+  .job li {
+    break-inside: avoid;
+  }
+
+  .resume h2,
+  .resume h3,
+  .r-when {
+    break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
