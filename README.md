@@ -37,6 +37,7 @@ HTML, CSS and vanilla JavaScript, with no build step. Fonts come from Google Fon
 - Each text appears twice in `index.html`, as `lang="zh-Hant"` and `lang="en"`. Change both.
 - Job details live only in the `#resume` section. The notes in the book copy them from there, matched by `data-job` and `data-note`.
 - Pages are `<section class="leaf">` in reading order. On large screens the cover stands alone and the rest pair up, so add pages two at a time to keep chapters on the left. The scroll length is worked out from the amount of text. If pages move, update the page numbers in `DAY` in `script.js`, which sets the light.
+- After changing a stylesheet or script, change its `?v=` number in the page that loads it. The live site's cache keeps the old file for up to four hours otherwise.
 
 Open `index.html` in a browser, or serve the folder with any static file server. The repo ships with `.prettierrc` and VS Code settings that format on save.
 
