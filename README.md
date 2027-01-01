@@ -1,6 +1,6 @@
 # Jamie Mei's Professional Portfolio
 
-A modern, responsive personal portfolio showcasing my experience as a Software Developer and SQA Engineer.
+An interactive resume told as a half-written book: life is a story, and I just write what I have lived on its pages.
 
 🔗 **Live Demo:** [Here's the page URL](https://meitzuen.github.io/portfolio/)
 
@@ -8,69 +8,36 @@ A modern, responsive personal portfolio showcasing my experience as a Software D
 
 ## 🚀 Overview
 
-This project is a complete modernization of my personal landing page. It features a clean, professional aesthetic with a focus on typography, smooth interactions, and a responsive layout that works across all devices.
-
-### Key Features
-
-- **Modern UI/UX:** Built with a minimalist design, utilizing soft shadows and glassmorphism.
-- **Bilingual Content:** Full English/中文 language switcher (nav bar dropdown), powered by a lightweight translation dictionary in `script.js`.
-- **Bilingual Typography:**
-  - **English:** Montserrat Alternates
-  - **Chinese:** jf-openhuninn (粉圓體)
-- **Responsive Design:** Mobile-first approach using CSS Flexbox and Grid.
-- **Semantic HTML5:** Improved SEO and accessibility structure.
-- **Interactive Elements:** Smooth scrolling and hover effects for better user engagement.
-
----
+- **The book:** a cover, a prologue, four chapters of work, appendices for projects and skills, and a blank last page a visitor can write on and send by email.
+- **Kept between the pages:** a student card, a sticky note, a parcel label, a blueprint and a game cartridge. Opening one shows the full record of that job.
+- **Plain resume:** everything on one page at `#resume`, ready to print or save as PDF. Printing from any page prints this version.
+- **Bilingual:** Traditional Chinese (default) and English.
+- **Any screen:** two facing pages on large screens, one page at a time on phones. Turn pages with the buttons, arrow keys or a swipe.
+- **Fallbacks:** without JavaScript the pages read as one long document; with reduced motion, pages change without animation.
 
 ## 🛠️ Built With
 
-- **Frontend:** HTML5, CSS3 (Vanilla CSS), Vanilla JavaScript
-- **Icons:** FontAwesome
-- **Fonts:** Google Fonts (Montserrat Alternates, Huninn)
-- **Tooling:** Prettier (auto-formatting on save via VS Code)
-- **Deployment:** GitHub Pages
-
----
+HTML, CSS and vanilla JavaScript, with no build step. Fonts come from Google Fonts (Iansui, Literata, Noto Serif TC). Hosted on GitHub Pages.
 
 ## 📁 Project Structure
 
 ```text
 /
-├── .vscode/             # Editor settings (format-on-save, recommended extensions)
-├── images/              # Visual assets (Logo, Favicons)
-├── index.html           # Main portfolio structure
-├── script.js            # Language switcher & translation dictionary
-├── styles.css           # Modern styling and typography
-├── .prettierrc          # Code formatting rules
-└── README.md            # Project documentation
+├── images/       # Logo and favicon
+├── index.html    # All content: the book first, then the plain resume
+├── script.js     # Page turning, language, notes, blank page
+└── styles.css    # Book, kept objects, plain resume, print layout
 ```
 
----
+## ✏️ Editing the content
 
-## 💻 Development
+- Each text appears twice in `index.html`, as `lang="zh-Hant"` and `lang="en"`. Change both.
+- Job details live only in the `#resume` section. The notes in the book copy them from there, matched by `data-job` and `data-note`.
+- Pages are `<section class="leaf">` in reading order. On large screens the cover stands alone and the rest pair up, so add pages two at a time to keep chapters on the left.
 
-This is a static site with no build step — just open `index.html` in a browser, or serve the folder with any static file server.
-
-**Auto-formatting:** The repo ships with `.vscode/settings.json` and `.prettierrc`. Install the recommended **Prettier - Code formatter** extension in VS Code, and `index.html`, `script.js`, and `styles.css` will auto-format on save.
-
----
-
-## 💼 Highlighted Projects
-
-The portfolio showcases several key projects, including:
-
-- **法朋甜點官網 (Le Ruban Patisserie):** High-performance e-commerce platform with flash-sale capabilities.
-- **小和好點官網 (Dot Dot Hotel):** Custom e-commerce solution with integrated order tracking.
-- **Hishop 官網:** Scalable platform for customized e-commerce services.
-- **個人履歷作品集 (this site):** Self-built bilingual resume/portfolio website.
-- **Market Observer (台股整合平台):** Information aggregation dashboard for Taiwan stock market investors.
-
----
+Open `index.html` in a browser, or serve the folder with any static file server. The repo ships with `.prettierrc` and VS Code settings that format on save.
 
 ## 📬 Contact
-
-I'm always open to new opportunities and collaborations!
 
 - **Email:** [mei.tzu.en@gmail.com](mailto:mei.tzu.en@gmail.com)
 - **LinkedIn:** [Jamie Mei](https://www.linkedin.com/in/meitzuen/)
