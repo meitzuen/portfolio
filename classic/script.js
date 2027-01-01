@@ -5,7 +5,7 @@ const translations = {
     "nav-skills": "Skills",
     "nav-portfolio": "Portfolio",
     "nav-contact": "Contact",
-    "nav-new": "New site",
+    "nav-story": "Story",
     "hero-name": "Jamie Mei",
     "hero-title": "Software Developer | SQA",
     "hero-btn": "View Portfolio",
@@ -41,7 +41,7 @@ const translations = {
       "The official website for Dot Dot Hotel cinnamon rolls, providing an excellent user experience and diverse product choices. Features a user management system, advertisement push notifications, and integrated order tracking.",
     "project3-title": "Travel journal",
     "project3-desc":
-      "The itinerary of every trip I take, and what I thought of it.",
+      "Every trip laid out day by day, with times, transport, maps and food for the stops. Once I am back, I write down what I thought of each place. The plane window on the home page shows the sky at the destination right now.",
     "project4-title": "Personal Portfolio Website",
     "project4-desc":
       "A self-built personal resume and portfolio website introducing my background, skills, and project experience. Features a fully responsive layout and a bilingual (English/Chinese) language switcher.",
@@ -62,7 +62,7 @@ const translations = {
     "nav-skills": "專業技能",
     "nav-portfolio": "作品集",
     "nav-contact": "聯絡我",
-    "nav-new": "新版",
+    "nav-story": "故事版",
     "hero-name": "梅祖恩",
     "hero-title": "軟體工程師 | 軟體測試工程師 (SQA)",
     "hero-btn": "查看作品集",
@@ -94,7 +94,8 @@ const translations = {
     "project2-desc":
       "Dot Dot Hotel 小和好點肉桂捲官網，提供優質的使用者體驗與多樣化的產品選擇。具備會員管理系統、廣告推播功能與整合式訂單追蹤。",
     "project3-title": "旅行手帳",
-    "project3-desc": "紀錄每一趟旅行的行程跟心得。",
+    "project3-desc":
+      "把每趟旅行排成一天一天的行程，每一站都有時間、交通、地圖和必吃清單，走完之後再替去過的地方寫下心得。首頁的飛機窗外，是目的地現在的天色。",
     "project4-title": "個人履歷作品集",
     "project4-desc":
       "自行打造的個人履歷與作品集網站，展示自我介紹、專業技能與專案經驗，具備完整的響應式排版，並支援中英文語言切換功能。",
@@ -137,7 +138,7 @@ document.getElementById("lang-select").addEventListener("change", (e) => {
   updateContent();
 });
 
-// The new site reads the same setting, so it opens in the same language.
+// The story version reads the same setting, so it opens in the same language.
 document.getElementById("version-link").addEventListener("click", () => {
   localStorage.setItem("preferredLang", currentLang);
 });

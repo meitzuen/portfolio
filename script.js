@@ -450,7 +450,7 @@
   document
     .getElementById("lang-toggle")
     .addEventListener("click", () => setLang(isEn() ? "zh" : "en"));
-  // The old site reads the same setting, so it opens in the same language.
+  // The simple version reads the same setting, so it opens in the same language.
   document
     .getElementById("classic-link")
     .addEventListener("click", rememberLang);

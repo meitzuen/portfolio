@@ -24,7 +24,7 @@ HTML, CSS and vanilla JavaScript, with no build step. Fonts come from Google Fon
 
 ```text
 /
-├── classic/      # The previous portfolio site, linked from the top bar of both versions
+├── classic/      # The simple version of the site; the top bars of both versions link to each other
 ├── images/       # Logo and favicon
 │   └── scene/    # Desk, cover, paper, light and objects, rendered for this site
 ├── index.html    # All content: the book first, then the plain resume
