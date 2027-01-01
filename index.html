@@ -14,13 +14,13 @@
       content="人生就是一個故事，我只是把我的經歷寫在上面。"
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#b4c1b8" />
+    <meta name="theme-color" content="#4b3426" />
     <link rel="icon" href="images/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Iansui&family=Literata:wght@400;600&family=Noto+Serif+TC:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Iansui&family=Literata:wght@400;600&family=Nothing+You+Could+Do&family=Noto+Serif+TC:wght@400;600&display=swap"
     />
     <link rel="stylesheet" href="styles.css" />
     <script>
@@ -64,572 +64,528 @@
       </button>
     </header>
 
-    <main id="book-view" class="stage">
-      <div class="book" id="book">
-        <!-- 0 Cover -->
-        <section class="leaf cover" id="cover">
-          <div class="in">
-            <div class="stamp" aria-hidden="true"></div>
-            <h1>
-              <span lang="zh-Hant">寫到一半的故事</span
-              ><span lang="en">A story half written</span>
-            </h1>
-            <p class="author">
-              <span lang="zh-Hant">梅祖恩</span><span lang="en">Jamie Mei</span>
-            </p>
-            <p class="role">
-              <span lang="zh-Hant">軟體開發與測試工程師</span
-              ><span lang="en">Software developer and QA engineer</span>
-            </p>
-            <button type="button" class="open-book" data-next>
-              <span lang="zh-Hant">翻開</span
-              ><span lang="en">Open the book</span>
-            </button>
-          </div>
-        </section>
+    <main id="book-view" class="track">
+      <div class="stage">
+        <div class="book" id="book">
+          <!-- 0 Cover -->
+          <section class="leaf cover" id="cover">
+            <div class="in">
+              <div class="stamp" aria-hidden="true"></div>
+              <h1>
+                <span lang="zh-Hant">寫到一半的故事</span
+                ><span lang="en">A story half written</span>
+              </h1>
+              <p class="author">
+                <span lang="zh-Hant">梅祖恩</span
+                ><span lang="en">Jamie Mei</span>
+              </p>
+              <p class="role">
+                <span lang="zh-Hant">軟體開發與測試工程師</span
+                ><span lang="en">Software developer and QA engineer</span>
+              </p>
+              <button type="button" class="open-book" data-next>
+                <span lang="zh-Hant">往下捲，翻開這本書</span
+                ><span lang="en">Scroll to open the book</span>
+              </button>
+            </div>
+          </section>
 
-        <!-- 1 Epigraph -->
-        <section class="leaf epigraph" id="epigraph">
-          <div class="in">
-            <p class="hand write" lang="zh-Hant">
-              人生就是一個故事，<br />我只是把我的經歷<br />寫在上面。
-            </p>
-            <p class="hand write" lang="en">
-              Life is a story.<br />I just write what I have lived<br />on its
-              pages.
-            </p>
-          </div>
-        </section>
+          <!-- 1 Epigraph -->
+          <section class="leaf epigraph" id="epigraph">
+            <div class="in">
+              <p class="hand" lang="zh-Hant">
+                人生就是一個故事，<br />我只是把我的經歷<br />寫在上面。
+              </p>
+              <p class="hand" lang="en">
+                Life is a story.<br />I just write what I have lived<br />on its
+                pages.
+              </p>
+            </div>
+          </section>
 
-        <!-- 2 Contents -->
-        <section class="leaf" id="contents">
-          <div class="in">
-            <h2>
-              <span lang="zh-Hant">目錄</span><span lang="en">Contents</span>
-            </h2>
-            <ol class="toc">
-              <li>
-                <a href="#prologue"
-                  ><span lang="zh-Hant">序章　從人開始</span
-                  ><span lang="en">Prologue: It starts with people</span
-                  ><time>2014</time></a
-                >
-              </li>
-              <li>
-                <a href="#lang-live"
-                  ><span lang="zh-Hant">第一章　直播的背後</span
-                  ><span lang="en">Chapter 1: Behind the live stream</span
-                  ><time>2019</time></a
-                >
-              </li>
-              <li>
-                <a href="#shopee"
-                  ><span lang="zh-Hant">第二章　搜尋框裡</span
-                  ><span lang="en">Chapter 2: Inside the search box</span
-                  ><time>2019</time></a
-                >
-              </li>
-              <li>
-                <a href="#revtel"
-                  ><span lang="zh-Hant">第三章　換我來寫</span
-                  ><span lang="en">Chapter 3: My turn to write it</span
-                  ><time>2020</time></a
-                >
-              </li>
-              <li>
-                <a href="#red-cypress"
-                  ><span lang="zh-Hant">第四章　帶著程式回來</span
-                  ><span lang="en">Chapter 4: Coming back with code</span
-                  ><time>2023</time></a
-                >
-              </li>
-              <li>
-                <a href="#projects"
-                  ><span lang="zh-Hant">附錄　自己的作品</span
-                  ><span lang="en">Appendix: Things I made</span></a
-                >
-              </li>
-              <li>
-                <a href="#skills"
-                  ><span lang="zh-Hant">附錄　隨身工具</span
-                  ><span lang="en">Appendix: Tools I carry</span></a
-                >
-              </li>
-              <li>
-                <a href="#next-chapter"
-                  ><span lang="zh-Hant">下一章</span
-                  ><span lang="en">The next chapter</span></a
-                >
-              </li>
-            </ol>
-          </div>
-        </section>
+          <!-- 2 Contents -->
+          <section class="leaf" id="contents">
+            <div class="in">
+              <h2>
+                <span lang="zh-Hant">目錄</span><span lang="en">Contents</span>
+              </h2>
+              <ol class="toc">
+                <li>
+                  <a href="#prologue"
+                    ><span lang="zh-Hant">序章　從人開始</span
+                    ><span lang="en">Prologue: It starts with people</span
+                    ><time>2014</time></a
+                  >
+                </li>
+                <li>
+                  <a href="#lang-live"
+                    ><span lang="zh-Hant">第一章　直播的背後</span
+                    ><span lang="en">Chapter 1: Behind the live stream</span
+                    ><time>2019</time></a
+                  >
+                </li>
+                <li>
+                  <a href="#shopee"
+                    ><span lang="zh-Hant">第二章　搜尋框裡</span
+                    ><span lang="en">Chapter 2: Inside the search box</span
+                    ><time>2019</time></a
+                  >
+                </li>
+                <li>
+                  <a href="#revtel"
+                    ><span lang="zh-Hant">第三章　換我來寫</span
+                    ><span lang="en">Chapter 3: My turn to write it</span
+                    ><time>2020</time></a
+                  >
+                </li>
+                <li>
+                  <a href="#red-cypress"
+                    ><span lang="zh-Hant">第四章　帶著程式回來</span
+                    ><span lang="en">Chapter 4: Coming back with code</span
+                    ><time>2023</time></a
+                  >
+                </li>
+                <li>
+                  <a href="#projects"
+                    ><span lang="zh-Hant">附錄　自己的作品</span
+                    ><span lang="en">Appendix: Things I made</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#skills"
+                    ><span lang="zh-Hant">附錄　隨身工具</span
+                    ><span lang="en">Appendix: Tools I carry</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#next-chapter"
+                    ><span lang="zh-Hant">下一章</span
+                    ><span lang="en">The next chapter</span></a
+                  >
+                </li>
+              </ol>
+            </div>
+          </section>
 
-        <!-- 3-4 Prologue -->
-        <section class="leaf chapter" id="prologue">
-          <div class="in">
-            <p class="when">
-              <span lang="zh-Hant">序章，2014 到 2018</span
-              ><span lang="en">Prologue, 2014 to 2018</span>
-            </p>
-            <h2 class="write">
-              <span lang="zh-Hant">從人開始</span
-              ><span lang="en">It starts with people</span>
-            </h2>
-            <div class="prose write" lang="zh-Hant">
-              <p>2014 年 9 月，我開始念心理系。</p>
-              <p>四年裡，課本的主角一直是人。</p>
-              <p>後來的故事都和軟體有關，但我記得它是從人開始的。</p>
+          <!-- 3-4 Prologue -->
+          <section class="leaf chapter" id="prologue">
+            <div class="in">
+              <p class="when">
+                <span lang="zh-Hant">序章，2014 到 2018</span
+                ><span lang="en">Prologue, 2014 to 2018</span>
+              </p>
+              <h2>
+                <span lang="zh-Hant">從人開始</span
+                ><span lang="en">It starts with people</span>
+              </h2>
+              <div class="prose" lang="zh-Hant">
+                <p>2014 年 9 月，我開始念心理系。</p>
+                <p>四年裡，課本的主角一直是人。</p>
+                <p>後來的故事都和軟體有關，但我記得它是從人開始的。</p>
+              </div>
+              <div class="prose" lang="en">
+                <p>In September 2014 I began studying psychology.</p>
+                <p>For four years, every textbook was about people.</p>
+                <p>
+                  The rest of this story is about software, but I remember that
+                  it started with people.
+                </p>
+              </div>
             </div>
-            <div class="prose write" lang="en">
-              <p>In September 2014 I began studying psychology.</p>
-              <p>For four years, every textbook was about people.</p>
-              <p>
-                The rest of this story is about software, but I remember that it
-                started with people.
+          </section>
+          <section class="leaf" id="prologue-2">
+            <div class="in center">
+              <button type="button" class="obj inkblot" data-note="edu">
+                <img
+                  src="images/scene/ink.webp"
+                  width="600"
+                  height="795"
+                  alt=""
+                  decoding="async"
+                />
+              </button>
+              <p class="caption hand">
+                <span lang="zh-Hant">夾在書裡的墨跡卡</span
+                ><span lang="en">An inkblot card, kept between the pages</span>
               </p>
             </div>
-          </div>
-        </section>
-        <section class="leaf" id="prologue-2">
-          <div class="in center">
-            <button type="button" class="obj student-card" data-note="edu">
-              <span class="sc-band"
-                ><span lang="zh-Hant">東吳大學</span
-                ><span lang="en">Soochow University</span></span
-              >
-              <svg class="sc-photo" viewBox="0 0 60 74" aria-hidden="true">
-                <rect width="60" height="74" fill="#cfd8d2" />
-                <circle cx="30" cy="29" r="13" fill="#6f8279" />
-                <path d="M6 74c0-18 10-27 24-27s24 9 24 27z" fill="#6f8279" />
-              </svg>
-              <span class="sc-text"
-                ><span lang="zh-Hant">心理系<br />2014 – 2018</span
-                ><span lang="en">Psychology<br />2014 – 2018</span></span
-              >
-            </button>
-            <p class="caption hand">
-              <span lang="zh-Hant">夾在書裡的學生證</span
-              ><span lang="en">A student card, kept between the pages</span>
-            </p>
-          </div>
-        </section>
+          </section>
 
-        <!-- 5-6 Lang Live -->
-        <section class="leaf chapter" id="lang-live">
-          <div class="in">
-            <p class="when">
-              <span lang="zh-Hant">第一章，2019 年 7 月到 9 月</span
-              ><span lang="en">Chapter 1, July to September 2019</span>
-            </p>
-            <h2 class="write">
-              <span lang="zh-Hant">直播的背後</span
-              ><span lang="en">Behind the live stream</span>
-            </h2>
-            <div class="prose write" lang="zh-Hant">
-              <p>觀眾看見的是主播，我看見的是撐起畫面的系統。</p>
-              <p>
-                在浪
-                LIVE，我是軟體測試工程師，負責功能、效能和迴歸測試，也和同事一起搭建自動化測試環境。
+          <!-- 5-6 Lang Live -->
+          <section class="leaf chapter" id="lang-live">
+            <div class="in">
+              <p class="when">
+                <span lang="zh-Hant">第一章，2019 年 7 月到 9 月</span
+                ><span lang="en">Chapter 1, July to September 2019</span>
               </p>
+              <h2>
+                <span lang="zh-Hant">直播的背後</span
+                ><span lang="en">Behind the live stream</span>
+              </h2>
+              <div class="prose" lang="zh-Hant">
+                <p>觀眾看見的是主播，我看見的是撐起畫面的系統。</p>
+                <p>
+                  在浪
+                  LIVE，我是軟體測試工程師，負責功能、效能和迴歸測試，也和同事一起搭建自動化測試環境。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  Viewers saw the streamer. I saw the system holding up the
+                  picture.
+                </p>
+                <p>
+                  At Lang Live I was a software QA engineer. I ran functional,
+                  performance and regression tests, and helped build the test
+                  automation environment.
+                </p>
+              </div>
             </div>
-            <div class="prose write" lang="en">
-              <p>
-                Viewers saw the streamer. I saw the system holding up the
-                picture.
-              </p>
-              <p>
-                At Lang Live I was a software QA engineer. I ran functional,
-                performance and regression tests, and helped build the test
-                automation environment.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="leaf" id="lang-live-2">
-          <div class="in">
-            <div class="prose" lang="zh-Hant">
-              <p>
-                平台上的違規內容需要審核。我重新梳理這個流程，提出的做法讓<u
-                  >處理效率提高了 90%</u
-                >。
-              </p>
-              <p>我也和 PM 一起處理跨部門的問題，把上線時程對齊。</p>
-            </div>
-            <div class="prose" lang="en">
-              <p>
-                The platform had to review policy violations. I reworked that
-                flow, and the changes I proposed
-                <u>made processing 90% more efficient</u>.
-              </p>
-              <p>
-                I also worked with the PM to settle issues across teams and keep
-                releases on schedule.
-              </p>
-            </div>
-            <button type="button" class="obj sticky" data-note="lang-live">
-              <span class="st st1"></span><span class="st st2"></span>
-              <span class="st st3 hand"
-                ><span lang="zh-Hant">審核流程<br />可以更快</span
-                ><span lang="en">Reviews<br />can be faster</span></span
-              >
-            </button>
-            <p class="caption hand">
-              <span lang="zh-Hant">拿起便利貼，看這一章的紀錄</span
-              ><span lang="en">Pick up the note to read more</span>
-            </p>
-          </div>
-        </section>
-
-        <!-- 7-8 Shopee -->
-        <section class="leaf chapter" id="shopee">
-          <div class="in">
-            <p class="when">
-              <span lang="zh-Hant">第二章，2019 年 9 月到 2020 年 10 月</span
-              ><span lang="en">Chapter 2, September 2019 to October 2020</span>
-            </p>
-            <h2 class="write">
-              <span lang="zh-Hant">搜尋框裡</span
-              ><span lang="en">Inside the search box</span>
-            </h2>
-            <div class="prose write" lang="zh-Hant">
-              <p>有人打下幾個字，期待看到剛好想要的東西。</p>
-              <p>
-                我在蝦皮測試搜尋和推薦系統，確認結果夠準，也確認流量最高的時候，它依然站得穩。
-              </p>
-            </div>
-            <div class="prose write" lang="en">
-              <p>
-                Someone types a few words and hopes to see exactly the right
-                thing.
-              </p>
-              <p>
-                At Shopee I tested search and recommendations, checking that
-                results were relevant and that the service held steady at peak
-                traffic.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="leaf" id="shopee-2">
-          <div class="in">
-            <div class="prose" lang="zh-Hant">
-              <p>
-                我追著線上的問題往回走，直到找到根本原因。<u
-                  >上線後的問題少了 20%</u
-                >。
-              </p>
-              <p>
-                我把複雜的功能畫成心智圖、寫成文件，<u>審查時間縮短了 80%</u>。
-              </p>
-            </div>
-            <div class="prose" lang="en">
-              <p>
-                I followed production bugs back to their root cause, and
-                <u>issues after release fell by 20%</u>.
-              </p>
-              <p>
-                I turned complex features into mind maps and documents, which
-                <u>cut review time by 80%</u>.
-              </p>
-            </div>
-            <button type="button" class="obj parcel" data-note="shopee">
-              <span class="pc-search"
-                ><svg viewBox="0 0 20 20" aria-hidden="true">
-                  <circle cx="8.5" cy="8.5" r="5.5" />
-                  <path d="m13 13 5 5" /></svg
-                ><span lang="zh-Hant">剛好想要的東西</span
-                ><span lang="en">exactly the right thing</span></span
-              >
-              <span class="pc-to"
-                ><span lang="zh-Hant">寄件地：台北</span
-                ><span lang="en">Sent from Taipei</span></span
-              >
-              <span class="barcode" aria-hidden="true"></span>
-            </button>
-            <p class="caption hand">
-              <span lang="zh-Hant">打開包裹，看這一章的紀錄</span
-              ><span lang="en">Open the parcel to read more</span>
-            </p>
-          </div>
-        </section>
-
-        <!-- 9-10 Revtel -->
-        <section class="leaf chapter" id="revtel">
-          <div class="in">
-            <p class="when">
-              <span lang="zh-Hant">第三章，2020 年 10 月到 2023 年 4 月</span
-              ><span lang="en">Chapter 3, October 2020 to April 2023</span>
-            </p>
-            <h2 class="write">
-              <span lang="zh-Hant">換我來寫</span
-              ><span lang="en">My turn to write it</span>
-            </h2>
-            <div class="prose write" lang="zh-Hant">
-              <p>之前，我在別人寫的程式裡找問題。這一章，換我來寫。</p>
-              <p>
-                在 Revtel，我是軟體工程師。我開發 RESTful
-                API、設計後端架構，也在 AWS 上建立 CI/CD 流程。
-              </p>
-            </div>
-            <div class="prose write" lang="en">
-              <p>
-                Until now I had looked for problems in code other people wrote.
-                In this chapter, I wrote it.
-              </p>
-              <p>
-                At Revtel I was a software engineer. I built RESTful APIs,
-                designed backend infrastructure and set up CI/CD on AWS.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="leaf" id="revtel-2">
-          <div class="in">
-            <div class="prose" lang="zh-Hant">
-              <p>
-                我沒有把測試留在上一章。我從零搭起 pytest
-                自動化框架，讓<u>每次推送程式碼都會自動跑迴歸測試</u>。
-              </p>
-              <p>
-                微服務架構讓跨團隊的整合成本<u>少了一半</u>，GitHub Actions
-                也讓手動部署的工夫<u>少了一半</u>。
-              </p>
-            </div>
-            <div class="prose" lang="en">
-              <p>
-                I did not leave testing behind. I built a pytest framework from
-                scratch, so
-                <u>every push ran the regression tests</u>.
-              </p>
-              <p>
-                Microservices <u>halved</u> integration overhead between teams,
-                and GitHub Actions <u>halved</u> manual deployment work.
-              </p>
-            </div>
-            <button type="button" class="obj blueprint" data-note="revtel">
-              <svg viewBox="0 0 300 150" aria-hidden="true">
-                <g fill="none" stroke="#e6eefb" stroke-width="2">
-                  <rect x="18" y="48" width="66" height="44" rx="3" />
-                  <rect x="117" y="48" width="66" height="44" rx="3" />
-                  <rect x="216" y="48" width="66" height="44" rx="3" />
-                  <path d="M84 70h31m-8-6 8 6-8 6M183 70h31m-8-6 8 6-8 6" />
-                  <path
-                    d="M249 92v30H51V94m-6 8 6-8 6 8"
-                    stroke-dasharray="5 5"
-                  />
-                </g>
-                <g
-                  fill="#e6eefb"
-                  font-family="Literata, serif"
-                  font-size="15"
-                  text-anchor="middle"
+          </section>
+          <section class="leaf" id="lang-live-2">
+            <div class="in">
+              <div class="prose" lang="zh-Hant">
+                <p>
+                  平台上的違規內容需要審核。我重新梳理這個流程，提出的做法讓<u
+                    >處理效率提高了 90%</u
+                  >。
+                </p>
+                <p>我也和 PM 一起處理跨部門的問題，把上線時程對齊。</p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  The platform had to review policy violations. I reworked that
+                  flow, and the changes I proposed
+                  <u>made processing 90% more efficient</u>.
+                </p>
+                <p>
+                  I also worked with the PM to settle issues across teams and
+                  keep releases on schedule.
+                </p>
+              </div>
+              <button type="button" class="obj sticky" data-note="lang-live">
+                <img
+                  src="images/scene/sticky.webp"
+                  width="675"
+                  height="675"
+                  alt=""
+                  decoding="async"
+                /><span class="on-obj hand"
+                  ><span lang="zh-Hant">審核流程<br />可以更快</span
+                  ><span lang="en">Reviews<br />can be faster</span></span
                 >
-                  <text x="51" y="75">push</text>
-                  <text x="150" y="75">pytest</text>
-                  <text x="249" y="75">deploy</text>
-                </g>
-              </svg>
-            </button>
-            <p class="caption hand">
-              <span lang="zh-Hant">攤開藍圖，看這一章的紀錄</span
-              ><span lang="en">Unfold the blueprint to read more</span>
-            </p>
-          </div>
-        </section>
+              </button>
+              <p class="caption hand">
+                <span lang="zh-Hant">拿起便利貼，看這一章的紀錄</span
+                ><span lang="en">Pick up the note to read more</span>
+              </p>
+            </div>
+          </section>
 
-        <!-- 11-12 Revtel client work -->
-        <section class="leaf project" id="le-ruban">
-          <div class="in">
-            <svg class="art" viewBox="0 0 220 210" aria-hidden="true">
-              <path
-                d="M82 62c0-52 56-52 56 0"
-                fill="none"
-                stroke="#a5405f"
-                stroke-width="5"
+          <!-- 7-8 Shopee -->
+          <section class="leaf chapter" id="shopee">
+            <div class="in">
+              <p class="when">
+                <span lang="zh-Hant">第二章，2019 年 9 月到 2020 年 10 月</span
+                ><span lang="en"
+                  >Chapter 2, September 2019 to October 2020</span
+                >
+              </p>
+              <h2>
+                <span lang="zh-Hant">搜尋框裡</span
+                ><span lang="en">Inside the search box</span>
+              </h2>
+              <div class="prose" lang="zh-Hant">
+                <p>有人打下幾個字，期待看到剛好想要的東西。</p>
+                <p>
+                  我在蝦皮測試搜尋和推薦系統，確認結果夠準，也確認流量最高的時候，它依然站得穩。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  Someone types a few words and hopes to see exactly the right
+                  thing.
+                </p>
+                <p>
+                  At Shopee I tested search and recommendations, checking that
+                  results were relevant and that the service held steady at peak
+                  traffic.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="leaf" id="shopee-2">
+            <div class="in">
+              <div class="prose" lang="zh-Hant">
+                <p>
+                  我追著線上的問題往回走，直到找到根本原因。<u
+                    >上線後的問題少了 20%</u
+                  >。
+                </p>
+                <p>
+                  我把複雜的功能畫成心智圖、寫成文件，<u>審查時間縮短了 80%</u
+                  >。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  I followed production bugs back to their root cause, and
+                  <u>issues after release fell by 20%</u>.
+                </p>
+                <p>
+                  I turned complex features into mind maps and documents, which
+                  <u>cut review time by 80%</u>.
+                </p>
+              </div>
+              <button type="button" class="obj parcel" data-note="shopee">
+                <img
+                  src="images/scene/parcel.webp"
+                  width="862"
+                  height="675"
+                  alt=""
+                  decoding="async"
+                /><span class="on-obj"
+                  ><span lang="zh-Hant">內容物：<br />剛好想要的東西</span
+                  ><span lang="en"
+                    >Contents:<br />exactly the right thing</span
+                  ></span
+                >
+              </button>
+              <p class="caption hand">
+                <span lang="zh-Hant">打開包裹，看這一章的紀錄</span
+                ><span lang="en">Open the parcel to read more</span>
+              </p>
+            </div>
+          </section>
+
+          <!-- 9-10 Revtel -->
+          <section class="leaf chapter" id="revtel">
+            <div class="in">
+              <p class="when">
+                <span lang="zh-Hant">第三章，2020 年 10 月到 2023 年 4 月</span
+                ><span lang="en">Chapter 3, October 2020 to April 2023</span>
+              </p>
+              <h2>
+                <span lang="zh-Hant">換我來寫</span
+                ><span lang="en">My turn to write it</span>
+              </h2>
+              <div class="prose" lang="zh-Hant">
+                <p>之前，我在別人寫的程式裡找問題。這一章，換我來寫。</p>
+                <p>
+                  在 Revtel，我是軟體工程師。我開發 RESTful
+                  API、設計後端架構，也在 AWS 上建立 CI/CD 流程。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  Until now I had looked for problems in code other people
+                  wrote. In this chapter, I wrote it.
+                </p>
+                <p>
+                  At Revtel I was a software engineer. I built RESTful APIs,
+                  designed backend infrastructure and set up CI/CD on AWS.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="leaf" id="revtel-2">
+            <div class="in">
+              <div class="prose" lang="zh-Hant">
+                <p>
+                  我沒有把測試留在上一章。我從零搭起 pytest
+                  自動化框架，讓<u>每次推送程式碼都會自動跑迴歸測試</u>。
+                </p>
+                <p>
+                  微服務架構讓跨團隊的整合成本<u>少了一半</u>，GitHub Actions
+                  也讓手動部署的工夫<u>少了一半</u>。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  I did not leave testing behind. I built a pytest framework
+                  from scratch, so
+                  <u>every push ran the regression tests</u>.
+                </p>
+                <p>
+                  Microservices <u>halved</u> integration overhead between
+                  teams, and GitHub Actions <u>halved</u> manual deployment
+                  work.
+                </p>
+              </div>
+              <button type="button" class="obj sketch" data-note="revtel">
+                <img
+                  src="images/scene/graph.webp"
+                  width="900"
+                  height="585"
+                  alt=""
+                  decoding="async"
+                />
+              </button>
+              <p class="caption hand">
+                <span lang="zh-Hant">攤開草圖，看這一章的紀錄</span
+                ><span lang="en">Unfold the sketch to read more</span>
+              </p>
+            </div>
+          </section>
+
+          <!-- 11-12 Revtel client work -->
+          <section class="leaf project" id="le-ruban">
+            <div class="in">
+              <img
+                class="art"
+                src="images/scene/cakebox.webp"
+                width="750"
+                height="675"
+                alt=""
+                decoding="async"
               />
-              <path d="M44 60h132l10 140H34z" fill="#f7dfe3" />
-              <path d="M176 60l10 140h-26l-8-140z" fill="#ebc5cd" />
-              <rect x="66" y="104" width="76" height="52" fill="#fbf8f6" />
-              <g fill="#a5405f">
-                <path d="M78 140h52l-6-16H84z" />
-                <path d="M84 122h40l-5-9H89z" opacity=".55" />
-                <circle cx="104" cy="109" r="4.5" />
-              </g>
-            </svg>
-            <h3>
-              <span lang="zh-Hant">法朋甜點官網</span
-              ><span lang="en">Le Ruban Patisserie</span>
-            </h3>
-            <p lang="zh-Hant">
-              法朋烘焙甜點坊的電商網站，可以線上、線下訂購與取貨，也有應付搶購的高效率訂單系統。
-            </p>
-            <p lang="en">
-              An online shop for the patisserie, with online and in-store
-              orders, pickup, and a fast ordering system for rush sales.
-            </p>
-            <a
-              class="visit"
-              href="https://www.lerubanpatisserie.com/"
-              target="_blank"
-              rel="noopener"
-              ><span lang="zh-Hant">看法朋官網</span
-              ><span lang="en">Visit Le Ruban</span></a
-            >
-          </div>
-        </section>
-        <section class="leaf project" id="dot-dot-hotel">
-          <div class="in">
-            <svg class="art" viewBox="0 0 220 210" aria-hidden="true">
-              <path d="M24 96h172l-12 96H36z" fill="#dfe6ea" />
-              <path d="M24 96h172l-3 22H27z" fill="#c3cfd6" />
-              <circle cx="110" cy="84" r="62" fill="#c98d4f" />
-              <path
-                d="M110 84c0-9 14-9 14 3 0 16-27 17-30-2-3-24 32-34 47-11 17 28-9 58-39 52C63 118 54 72 82 50c29-22 75-8 80 32"
-                fill="none"
-                stroke="#7d4a20"
-                stroke-width="8"
-                stroke-linecap="round"
-              />
-              <path
-                d="M62 62c12-22 38-32 62-26 14 4 9 16-2 14-20-5-34 3-44 18-7 10-21 5-16-6z"
-                fill="#fbf7ef"
-              />
-              <path d="M30 128h160l-8 64H38z" fill="#eef2f4" />
-            </svg>
-            <h3>
-              <span lang="zh-Hant">小和好點官網</span
-              ><span lang="en">Dot Dot Hotel</span>
-            </h3>
-            <p lang="zh-Hant">
-              肉桂捲品牌的官方商店，包含會員管理、廣告推播，以及整合在一起的訂單追蹤。
-            </p>
-            <p lang="en">
-              The official store for a cinnamon roll brand, with member
-              accounts, promotional push notifications and order tracking in one
-              place.
-            </p>
-            <a
-              class="visit"
-              href="https://dotdothotel.com/"
-              target="_blank"
-              rel="noopener"
-              ><span lang="zh-Hant">看小和好點官網</span
-              ><span lang="en">Visit Dot Dot Hotel</span></a
-            >
-          </div>
-        </section>
-
-        <!-- 13-14 Red Cypress -->
-        <section class="leaf chapter" id="red-cypress">
-          <div class="in">
-            <p class="when">
-              <span lang="zh-Hant">第四章，2023 年 4 月到 2026 年 9 月</span
-              ><span lang="en">Chapter 4, April 2023 to September 2026</span>
-            </p>
-            <h2 class="write">
-              <span lang="zh-Hant">帶著程式回來</span
-              ><span lang="en">Coming back with code</span>
-            </h2>
-            <div class="prose write" lang="zh-Hant">
-              <p>寫過程式之後，我回到測試，看見的東西變多了。</p>
-              <p>
-                在 Red
-                Cypress，我測試的是遊戲的後端系統。玩家不會看到它，只會在它出錯的時候發現它。
+              <h3>
+                <span lang="zh-Hant">法朋甜點官網</span
+                ><span lang="en">Le Ruban Patisserie</span>
+              </h3>
+              <p lang="zh-Hant">
+                法朋烘焙甜點坊的電商網站，可以線上、線下訂購與取貨，也有應付搶購的高效率訂單系統。
               </p>
-            </div>
-            <div class="prose write" lang="en">
-              <p>
-                After writing code myself, I came back to testing and saw more
-                than before.
+              <p lang="en">
+                An online shop for the patisserie, with online and in-store
+                orders, pickup, and a fast ordering system for rush sales.
               </p>
-              <p>
-                At Red Cypress I tested game backends. Players never see them,
-                until something breaks.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="leaf" id="red-cypress-2">
-          <div class="in">
-            <div class="prose" lang="zh-Hant">
-              <p>三年多後，<u>線上重大問題少了 90%</u>。</p>
-              <p>
-                我用 Cypress 和 Playwright 建立端到端測試，<u
-                  >迴歸測試的執行時間減少 50%</u
-                >。
-              </p>
-              <p>
-                我也走進系統設計的討論，在程式寫下之前先找出風險，<u
-                  >上線後的問題減少 20%</u
-                >。
-              </p>
-            </div>
-            <div class="prose" lang="en">
-              <p>Over three years, <u>critical live issues fell by 90%</u>.</p>
-              <p>
-                I built end-to-end tests with Cypress and Playwright and
-                <u>cut regression run time by 50%</u>.
-              </p>
-              <p>
-                I also joined system design reviews to find risks before the
-                code was written, and <u>bugs after release fell by 20%</u>.
-              </p>
-            </div>
-            <button type="button" class="obj cartridge" data-note="red-cypress">
-              <svg viewBox="0 0 170 160" aria-hidden="true">
-                <path
-                  d="M12 8h146a6 6 0 0 1 6 6v122h-14v18H20v-18H6V14a6 6 0 0 1 6-6z"
-                  fill="#59636b"
-                />
-                <path
-                  d="M24 142v12M40 142v12M56 142v12M72 142v12M88 142v12M104 142v12M120 142v12M136 142v12"
-                  stroke="#d8b968"
-                  stroke-width="8"
-                />
-                <rect
-                  x="24"
-                  y="26"
-                  width="122"
-                  height="92"
-                  rx="4"
-                  fill="#f0e3c4"
-                />
-                <path d="M85 38l26 62H59zM85 58l34 50H51z" fill="#a94432" />
-                <rect x="80" y="104" width="10" height="14" fill="#6b3a28" />
-              </svg>
-            </button>
-            <p class="caption hand">
-              <span lang="zh-Hant">拿起卡帶，看這一章的紀錄</span
-              ><span lang="en">Pick up the cartridge to read more</span>
-            </p>
-          </div>
-        </section>
-
-        <!-- 15-16 Own projects -->
-        <section class="leaf appendix" id="projects">
-          <div class="in">
-            <h2>
-              <span lang="zh-Hant">自己的作品</span
-              ><span lang="en">Things I made</span>
-            </h2>
-            <article>
-              <svg
-                class="strip"
-                viewBox="0 0 300 74"
-                preserveAspectRatio="none"
-                aria-hidden="true"
+              <a
+                class="visit"
+                href="https://www.lerubanpatisserie.com/"
+                target="_blank"
+                rel="noopener"
+                ><span lang="zh-Hant">看法朋官網</span
+                ><span lang="en">Visit Le Ruban</span></a
               >
-                <rect width="300" height="74" fill="#dce7ee" />
-                <path d="M0 24h300M0 49h300" stroke="#b9cbd6" />
-                <path
-                  d="M8 58l26-9 22 6 27-20 24 8 28-18 25 12 27-15 24 7 29-16 46-4"
-                  fill="none"
-                  stroke="#b23a4a"
-                  stroke-width="3"
-                  stroke-linejoin="round"
+            </div>
+          </section>
+          <section class="leaf project" id="dot-dot-hotel">
+            <div class="in">
+              <img
+                class="art"
+                src="images/scene/roll.webp"
+                width="750"
+                height="750"
+                alt=""
+                decoding="async"
+              />
+              <h3>
+                <span lang="zh-Hant">小和好點官網</span
+                ><span lang="en">Dot Dot Hotel</span>
+              </h3>
+              <p lang="zh-Hant">
+                肉桂捲品牌的官方商店，包含會員管理、廣告推播，以及整合在一起的訂單追蹤。
+              </p>
+              <p lang="en">
+                The official store for a cinnamon roll brand, with member
+                accounts, promotional push notifications and order tracking in
+                one place.
+              </p>
+              <a
+                class="visit"
+                href="https://dotdothotel.com/"
+                target="_blank"
+                rel="noopener"
+                ><span lang="zh-Hant">看小和好點官網</span
+                ><span lang="en">Visit Dot Dot Hotel</span></a
+              >
+            </div>
+          </section>
+
+          <!-- 13-14 Red Cypress -->
+          <section class="leaf chapter" id="red-cypress">
+            <div class="in">
+              <p class="when">
+                <span lang="zh-Hant">第四章，2023 年 4 月到 2026 年 9 月</span
+                ><span lang="en">Chapter 4, April 2023 to September 2026</span>
+              </p>
+              <h2>
+                <span lang="zh-Hant">帶著程式回來</span
+                ><span lang="en">Coming back with code</span>
+              </h2>
+              <div class="prose" lang="zh-Hant">
+                <p>寫過程式之後，我回到測試，看見的東西變多了。</p>
+                <p>
+                  在 Red
+                  Cypress，我測試的是遊戲的後端系統。玩家不會看到它，只會在它出錯的時候發現它。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  After writing code myself, I came back to testing and saw more
+                  than before.
+                </p>
+                <p>
+                  At Red Cypress I tested game backends. Players never see them,
+                  until something breaks.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="leaf" id="red-cypress-2">
+            <div class="in">
+              <div class="prose" lang="zh-Hant">
+                <p>三年多後，<u>線上重大問題少了 90%</u>。</p>
+                <p>
+                  我用 Cypress 和 Playwright 建立端到端測試，<u
+                    >迴歸測試的執行時間減少 50%</u
+                  >。
+                </p>
+                <p>
+                  我也走進系統設計的討論，在程式寫下之前先找出風險，<u
+                    >上線後的問題減少 20%</u
+                  >。
+                </p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  Over three years, <u>critical live issues fell by 90%</u>.
+                </p>
+                <p>
+                  I built end-to-end tests with Cypress and Playwright and
+                  <u>cut regression run time by 50%</u>.
+                </p>
+                <p>
+                  I also joined system design reviews to find risks before the
+                  code was written, and <u>bugs after release fell by 20%</u>.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="obj cartridge"
+                data-note="red-cypress"
+              >
+                <img
+                  src="images/scene/cart.webp"
+                  width="660"
+                  height="705"
+                  alt=""
+                  decoding="async"
                 />
-              </svg>
+              </button>
+              <p class="caption hand">
+                <span lang="zh-Hant">拿起卡帶，看這一章的紀錄</span
+                ><span lang="en">Pick up the cartridge to read more</span>
+              </p>
+            </div>
+          </section>
+
+          <!-- 15-18 Own projects -->
+          <section class="leaf project own" id="projects">
+            <div class="in">
+              <h2>
+                <span lang="zh-Hant">自己的作品</span
+                ><span lang="en">Things I made</span>
+              </h2>
+              <img
+                class="photo"
+                src="images/scene/photo-observe.webp"
+                width="750"
+                height="480"
+                alt=""
+                decoding="async"
+              />
               <h3>
                 <span lang="zh-Hant">Market Observer 台股整合平台</span
                 ><span lang="en">Market Observer</span>
@@ -649,11 +605,18 @@
                 ><span lang="zh-Hant">打開台股整合平台</span
                 ><span lang="en">Open Market Observer</span></a
               >
-            </article>
-            <article>
-              <div class="strip jwt" aria-hidden="true">
-                <i>eyJhbGciOi</i><i>eyJzdWIiOi</i><i>SflKxwRJSM</i>
-              </div>
+            </div>
+          </section>
+          <section class="leaf project own" id="dev-tool">
+            <div class="in">
+              <img
+                class="photo"
+                src="images/scene/photo-toolbox.webp"
+                width="750"
+                height="480"
+                alt=""
+                decoding="async"
+              />
               <h3>
                 <span lang="zh-Hant">DevTool 開發者工具箱</span
                 ><span lang="en">DevTool</span>
@@ -674,35 +637,18 @@
                 ><span lang="zh-Hant">打開工具箱</span
                 ><span lang="en">Open DevTool</span></a
               >
-            </article>
-          </div>
-        </section>
-        <section class="leaf appendix" id="projects-2">
-          <div class="in">
-            <article>
-              <div class="strip pass" aria-hidden="true">
-                <svg viewBox="0 0 40 52">
-                  <rect
-                    x="2"
-                    y="2"
-                    width="36"
-                    height="48"
-                    rx="17"
-                    fill="#d9b6ac"
-                  />
-                  <rect
-                    x="7"
-                    y="7"
-                    width="26"
-                    height="38"
-                    rx="12"
-                    fill="#3a3a5c"
-                  />
-                  <path d="M7 27h26v6a12 12 0 0 1-26 0z" fill="#d98f83" />
-                </svg>
-                <b>TPE</b><span class="route"></span><b>KMQ</b>
-                <span class="barcode"></span>
-              </div>
+            </div>
+          </section>
+          <section class="leaf project own" id="travel-journal">
+            <div class="in">
+              <img
+                class="photo"
+                src="images/scene/photo-travel.webp"
+                width="750"
+                height="480"
+                alt=""
+                decoding="async"
+              />
               <h3>
                 <span lang="zh-Hant">旅行手帳</span
                 ><span lang="en">Travel journal</span>
@@ -719,9 +665,18 @@
                 ><span lang="zh-Hant">翻開旅行手帳</span
                 ><span lang="en">Open the travel journal</span></a
               >
-            </article>
-            <article>
-              <div class="strip mini-book" aria-hidden="true"><i></i></div>
+            </div>
+          </section>
+          <section class="leaf project own" id="this-book">
+            <div class="in">
+              <img
+                class="photo"
+                src="images/scene/photo-book.webp"
+                width="750"
+                height="480"
+                alt=""
+                decoding="async"
+              />
               <h3>
                 <span lang="zh-Hant">你正在讀的這本書</span
                 ><span lang="en">The book you are reading</span>
@@ -741,165 +696,177 @@
                 ><span lang="zh-Hant">看原始碼</span
                 ><span lang="en">View the source</span></a
               >
-            </article>
-          </div>
-        </section>
+            </div>
+          </section>
+          <!-- 19-20 Skills -->
+          <section class="leaf appendix" id="skills">
+            <div class="in">
+              <h2>
+                <span lang="zh-Hant">隨身工具</span
+                ><span lang="en">Tools I carry</span>
+              </h2>
+              <dl class="skills">
+                <dt>
+                  <span lang="zh-Hant">測試</span><span lang="en">Testing</span>
+                </dt>
+                <dd>
+                  <span lang="zh-Hant">功能測試、效能與壓力測試</span
+                  ><span lang="en"
+                    >Functional, performance and stress testing</span
+                  ><br />k6, JMeter, Postman, Charles
+                </dd>
+                <dt>
+                  <span lang="zh-Hant">自動化</span
+                  ><span lang="en">Automation</span>
+                </dt>
+                <dd>Pytest, Playwright, Cypress, Selenium, Appium</dd>
+              </dl>
+            </div>
+          </section>
+          <section class="leaf appendix continued" id="skills-2">
+            <div class="in">
+              <dl class="skills">
+                <dt>
+                  <span lang="zh-Hant">後端</span><span lang="en">Backend</span>
+                </dt>
+                <dd>
+                  Python, FastAPI, Flask, Django, MongoDB, PostgreSQL, Redis
+                </dd>
+                <dt>
+                  <span lang="zh-Hant">維運</span><span lang="en">DevOps</span>
+                </dt>
+                <dd>
+                  Docker, Kubernetes, GitHub Actions, Azure DevOps, Jenkins,
+                  Octopus, AWS, GCP
+                </dd>
+                <dt>
+                  <span lang="zh-Hant">前端</span
+                  ><span lang="en">Frontend</span>
+                </dt>
+                <dd>HTML5, CSS, JavaScript</dd>
+                <dt>
+                  <span lang="zh-Hant">語言</span
+                  ><span lang="en">Languages</span>
+                </dt>
+                <dd>
+                  <span lang="zh-Hant">中文母語，英文可用於工作</span
+                  ><span lang="en"
+                    >Chinese (native), English (professional working)</span
+                  >
+                </dd>
+              </dl>
+            </div>
+          </section>
 
-        <!-- 17-18 Skills -->
-        <section class="leaf appendix" id="skills">
-          <div class="in">
-            <h2>
-              <span lang="zh-Hant">隨身工具</span
-              ><span lang="en">Tools I carry</span>
-            </h2>
-            <dl class="skills">
-              <dt>
-                <span lang="zh-Hant">測試</span><span lang="en">Testing</span>
-              </dt>
-              <dd>
-                <span lang="zh-Hant">功能測試、效能與壓力測試</span
-                ><span lang="en"
-                  >Functional, performance and stress testing</span
-                ><br />k6, JMeter, Postman, Charles
-              </dd>
-              <dt>
-                <span lang="zh-Hant">自動化</span
-                ><span lang="en">Automation</span>
-              </dt>
-              <dd>Pytest, Playwright, Cypress, Selenium, Appium</dd>
-            </dl>
-          </div>
-        </section>
-        <section class="leaf appendix" id="skills-2">
-          <div class="in">
-            <dl class="skills">
-              <dt>
-                <span lang="zh-Hant">後端</span><span lang="en">Backend</span>
-              </dt>
-              <dd>
-                Python, FastAPI, Flask, Django, MongoDB, PostgreSQL, Redis
-              </dd>
-              <dt>
-                <span lang="zh-Hant">維運</span><span lang="en">DevOps</span>
-              </dt>
-              <dd>
-                Docker, Kubernetes, GitHub Actions, Azure DevOps, Jenkins,
-                Octopus, AWS, GCP
-              </dd>
-              <dt>
-                <span lang="zh-Hant">前端</span><span lang="en">Frontend</span>
-              </dt>
-              <dd>HTML5, CSS, JavaScript</dd>
-              <dt>
-                <span lang="zh-Hant">語言</span><span lang="en">Languages</span>
-              </dt>
-              <dd>
-                <span lang="zh-Hant">中文母語，英文可用於工作</span
-                ><span lang="en"
-                  >Chinese (native), English (professional working)</span
-                >
-              </dd>
-            </dl>
-          </div>
-        </section>
+          <!-- 21-22 The blank page -->
+          <section class="leaf blank" id="next-chapter">
+            <div class="in">
+              <h2>
+                <span lang="zh-Hant">下一章</span
+                ><span lang="en">The next chapter</span>
+              </h2>
+              <label class="sr-only" for="line"
+                ><span lang="zh-Hant">在空白頁寫一句話給我</span
+                ><span lang="en">Write me a line on the blank page</span></label
+              >
+              <div class="paper-lines">
+                <textarea id="line" class="hand" maxlength="500"></textarea>
+                <span class="caret" aria-hidden="true"></span>
+              </div>
+              <a class="visit" id="send-line" href="mailto:mei.tzu.en@gmail.com"
+                ><span lang="zh-Hant">用 Email 寄出這一頁</span
+                ><span lang="en">Email me this page</span></a
+              >
+            </div>
+          </section>
+          <section class="leaf closing" id="contact">
+            <div class="in">
+              <div class="prose" lang="zh-Hant">
+                <p>故事寫到這裡，旁邊那一頁還是空的。</p>
+                <p>如果你想和我一起寫下一章，歡迎從一句話開始。</p>
+              </div>
+              <div class="prose" lang="en">
+                <p>
+                  This is as far as the story goes. The facing page is blank.
+                </p>
+                <p>
+                  If you would like to write the next chapter with me, start
+                  with a single line.
+                </p>
+              </div>
+              <ul class="contact">
+                <li>
+                  <a href="mailto:mei.tzu.en@gmail.com">mei.tzu.en@gmail.com</a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/meitzuen/"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/meitzuen"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.cake.me/me/jamie.mei"
+                    target="_blank"
+                    rel="noopener"
+                    >Cake</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://line.me/ti/p/~jamiemei1996"
+                    target="_blank"
+                    rel="noopener"
+                    >LINE</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/meitsuen"
+                    target="_blank"
+                    rel="noopener"
+                    >X</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.facebook.com/meitzuen"
+                    target="_blank"
+                    rel="noopener"
+                    >Facebook</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
 
-        <!-- 19-20 The blank page -->
-        <section class="leaf blank" id="next-chapter">
-          <div class="in">
-            <h2>
-              <span lang="zh-Hant">下一章</span
-              ><span lang="en">The next chapter</span>
-            </h2>
-            <label class="sr-only" for="line"
-              ><span lang="zh-Hant">在空白頁寫一句話給我</span
-              ><span lang="en">Write me a line on the blank page</span></label
-            >
-            <div class="paper-lines">
-              <textarea id="line" class="hand" maxlength="500"></textarea>
-              <span class="caret" aria-hidden="true"></span>
-            </div>
-            <a class="visit" id="send-line" href="mailto:mei.tzu.en@gmail.com"
-              ><span lang="zh-Hant">用 Email 寄出這一頁</span
-              ><span lang="en">Email me this page</span></a
-            >
-          </div>
-        </section>
-        <section class="leaf" id="contact">
-          <div class="in">
-            <div class="prose write" lang="zh-Hant">
-              <p>故事寫到這裡，旁邊那一頁還是空的。</p>
-              <p>如果你想和我一起寫下一章，歡迎從一句話開始。</p>
-            </div>
-            <div class="prose write" lang="en">
-              <p>This is as far as the story goes. The facing page is blank.</p>
-              <p>
-                If you would like to write the next chapter with me, start with
-                a single line.
-              </p>
-            </div>
-            <ul class="contact">
-              <li>
-                <a href="mailto:mei.tzu.en@gmail.com">mei.tzu.en@gmail.com</a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/meitzuen/"
-                  target="_blank"
-                  rel="noopener"
-                  >LinkedIn</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/meitzuen"
-                  target="_blank"
-                  rel="noopener"
-                  >GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://www.cake.me/me/jamie.mei"
-                  target="_blank"
-                  rel="noopener"
-                  >Cake</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://line.me/ti/p/~jamiemei1996"
-                  target="_blank"
-                  rel="noopener"
-                  >LINE</a
-                >
-              </li>
-              <li>
-                <a href="https://x.com/meitsuen" target="_blank" rel="noopener"
-                  >X</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://www.facebook.com/meitzuen"
-                  target="_blank"
-                  rel="noopener"
-                  >Facebook</a
-                >
-              </li>
-            </ul>
-          </div>
-        </section>
+        <!-- Daylight crossing the desk. Each layer is multiplied over the scene. -->
+        <div class="lights" aria-hidden="true">
+          <i data-light="morning"></i><i data-light="noon"></i
+          ><i data-light="dusk"></i><i data-light="lamp"></i>
+        </div>
+
+        <nav class="pager">
+          <button type="button" id="prev">
+            <span lang="zh-Hant">上一頁</span><span lang="en">Previous</span>
+          </button>
+          <p id="where" role="status"></p>
+          <button type="button" id="next">
+            <span lang="zh-Hant">下一頁</span><span lang="en">Next</span>
+          </button>
+        </nav>
       </div>
-
-      <nav class="pager">
-        <button type="button" id="prev">
-          <span lang="zh-Hant">上一頁</span><span lang="en">Previous</span>
-        </button>
-        <p id="where" role="status"></p>
-        <button type="button" id="next">
-          <span lang="zh-Hant">下一頁</span><span lang="en">Next</span>
-        </button>
-      </nav>
     </main>
 
     <!--
